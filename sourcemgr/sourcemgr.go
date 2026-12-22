@@ -11,13 +11,13 @@ import (
 	"github.com/hyperized/demod1090/beast"
 )
 
-// DefaultBackoffMin is the initial reconnect delay after a failed
+// DefaultMinBackoff is the initial reconnect delay after a failed
 // dial or a connection that produced no frames.
-const DefaultBackoffMin = 1 * time.Second
+const DefaultMinBackoff = 1 * time.Second
 
-// DefaultBackoffMax is the cap on the reconnect delay. Doubling
+// DefaultMaxBackoff is the cap on the reconnect delay. Doubling
 // stops here.
-const DefaultBackoffMax = 30 * time.Second
+const DefaultMaxBackoff = 30 * time.Second
 
 // DefaultDialTimeout is the per-attempt TCP dial timeout used by
 // the default net.Dialer. Long-lived sources reconnect on
@@ -91,8 +91,8 @@ func WithLogger(logger *slog.Logger) Option {
 func New(addr string, opts ...Option) *Source {
 	source := &Source{
 		addr:       addr,
-		backoffMin: DefaultBackoffMin,
-		backoffMax: DefaultBackoffMax,
+		backoffMin: DefaultMinBackoff,
+		backoffMax: DefaultMaxBackoff,
 		dialer:     &net.Dialer{Timeout: DefaultDialTimeout},
 		logger:     slog.Default(),
 	}

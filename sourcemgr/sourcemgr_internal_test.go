@@ -80,12 +80,12 @@ func TestNewAppliesDefaults(t *testing.T) {
 		t.Errorf("Addr() = %q, want %q", source.Addr(), "upstream:30005")
 	}
 
-	if source.backoffMin != DefaultBackoffMin {
-		t.Errorf("backoffMin = %v, want %v", source.backoffMin, DefaultBackoffMin)
+	if source.backoffMin != DefaultMinBackoff {
+		t.Errorf("backoffMin = %v, want %v", source.backoffMin, DefaultMinBackoff)
 	}
 
-	if source.backoffMax != DefaultBackoffMax {
-		t.Errorf("backoffMax = %v, want %v", source.backoffMax, DefaultBackoffMax)
+	if source.backoffMax != DefaultMaxBackoff {
+		t.Errorf("backoffMax = %v, want %v", source.backoffMax, DefaultMaxBackoff)
 	}
 
 	if source.dialer == nil {
@@ -127,22 +127,22 @@ func TestWithBackoffValidation(t *testing.T) {
 			name:             "zero min ignored",
 			minBackoff:       0,
 			maxBackoff:       5 * time.Second,
-			expectMinBackoff: DefaultBackoffMin,
-			expectMaxBackoff: DefaultBackoffMax,
+			expectMinBackoff: DefaultMinBackoff,
+			expectMaxBackoff: DefaultMaxBackoff,
 		},
 		{
 			name:             "negative min ignored",
 			minBackoff:       -1 * time.Second,
 			maxBackoff:       5 * time.Second,
-			expectMinBackoff: DefaultBackoffMin,
-			expectMaxBackoff: DefaultBackoffMax,
+			expectMinBackoff: DefaultMinBackoff,
+			expectMaxBackoff: DefaultMaxBackoff,
 		},
 		{
 			name:             "max below min ignored",
 			minBackoff:       5 * time.Second,
 			maxBackoff:       1 * time.Second,
-			expectMinBackoff: DefaultBackoffMin,
-			expectMaxBackoff: DefaultBackoffMax,
+			expectMinBackoff: DefaultMinBackoff,
+			expectMaxBackoff: DefaultMaxBackoff,
 		},
 	}
 
