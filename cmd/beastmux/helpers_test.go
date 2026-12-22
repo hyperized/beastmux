@@ -107,8 +107,7 @@ func readFrames(t *testing.T, conn net.Conn, maxFrames int, deadline time.Durati
 
 // isTimeout reports whether err is a net.Error indicating a timeout.
 func isTimeout(err error) bool {
-	var netErr net.Error
-	if errors.As(err, &netErr) {
+	if netErr, ok := errors.AsType[net.Error](err); ok {
 		return netErr.Timeout()
 	}
 

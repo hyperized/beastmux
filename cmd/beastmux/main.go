@@ -35,8 +35,8 @@ const (
 	logFormatJSON = "json"
 
 	defaultDedupWindow   = 500 * time.Millisecond
-	defaultReconnectMin  = 1 * time.Second
-	defaultReconnectMax  = 30 * time.Second
+	defaultMinReconnect  = 1 * time.Second
+	defaultMaxReconnect  = 30 * time.Second
 	defaultStatsInterval = 10 * time.Second
 )
 
@@ -190,8 +190,8 @@ func defaultConfig() config {
 	return config{
 		listenAddr:    beastsrv.DefaultListenAddr,
 		dedupWindow:   defaultDedupWindow,
-		reconnectMin:  defaultReconnectMin,
-		reconnectMax:  defaultReconnectMax,
+		reconnectMin:  defaultMinReconnect,
+		reconnectMax:  defaultMaxReconnect,
 		statsInterval: defaultStatsInterval,
 		logFormat:     logFormatText,
 	}

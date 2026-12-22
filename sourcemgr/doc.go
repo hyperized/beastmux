@@ -8,9 +8,9 @@
 // upstream, parses incoming frames with demod1090's streaming
 // beast.Reader, and publishes each parsed frame on the channel the
 // caller supplies. On read error or EOF, Run reconnects with
-// exponential backoff bounded by [BackoffMin, BackoffMax].
+// exponential backoff bounded by [DefaultMinBackoff, DefaultMaxBackoff].
 //
-// The backoff resets to BackoffMin whenever a connection produced
+// The backoff resets to the minimum backoff whenever a connection produced
 // at least one frame, so a steady source that occasionally drops
 // reconnects fast; a misconfigured / unreachable source backs off
 // to the cap and stays there until it starts producing.
